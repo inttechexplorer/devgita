@@ -2,68 +2,110 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>DevOps War Gita — Azure Edition</title>
+<title>DevOps Bhagavad Gita — Absolute Edition</title>
 <style>
 body {
-  background:#0d1117;
-  color:#c9d1d9;
+  background:#0b0f14;
+  color:#e6edf3;
   font-family: monospace;
   padding:40px;
-  max-width:1000px;
+  max-width:1200px;
   margin:auto;
-  line-height:1.6;
+  line-height:1.7;
 }
-h1,h2,h3 { color:#58a6ff; }
+h1,h2,h3 { color:#7dd3fc; }
 pre,code {
-  background:#161b22;
-  color:#f0f6fc;
-  padding:12px;
+  background:#111827;
+  color:#e5e7eb;
+  padding:14px;
   border-radius:6px;
   overflow-x:auto;
 }
 .verse {
-  border-left:4px solid #58a6ff;
-  padding-left:16px;
-  margin:24px 0;
-  color:#8b949e;
+  border-left:4px solid #38bdf8;
+  padding-left:18px;
+  margin:26px 0;
+  color:#9ca3af;
+  font-style: italic;
 }
-hr { border:1px solid #30363d; margin:40px 0; }
+.diagram {
+  background:#020617;
+  padding:16px;
+  border-radius:6px;
+  color:#a5f3fc;
+}
+.checklist li { list-style: "☐ "; margin-left:20px; }
+hr { border:1px solid #1f2937; margin:48px 0; }
 table { width:100%; border-collapse:collapse; }
-td,th { border:1px solid #30363d; padding:8px; }
+td,th { border:1px solid #1f2937; padding:10px; }
 </style>
 </head>
 <body>
 
-<h1>🕉️ DEVOPS WAR GITA — AZURE EDITION</h1>
+<h1>🕉️ DEVOPS BHAGAVAD GITA — ABSOLUTE WAR MANUAL</h1>
 
 <div class="verse">
-Krishna said:  
-“You are not here to learn tools.  
-You are here to prevent collapse.  
-Act, therefore, as an operator.”
+Arjuna said:  
+“My mind is restless.  
+There are too many paths.  
+Which one leads to mastery?”
+
+Krishna replied:  
+“Walk one path fully.  
+There will be no second scripture.”
 </div>
 
 <hr>
 
-<h2>📜 RULES OF EXISTENCE</h2>
+<h2>📜 CORE LAW (READ ONCE)</h2>
+
 <ul>
-<li>No YouTube unless blocked</li>
-<li>No certifications</li>
+<li>This file is your ONLY source for 15 days</li>
+<li>No Googling unless a command errors</li>
 <li>No skipping days</li>
-<li>No lifestyle upgrades</li>
-<li>Terminal > Browser > Everything</li>
+<li>No optimization beyond instructions</li>
+<li>Completion > perfection</li>
 </ul>
 
 <hr>
 
-<h2>🟥 DAY 1 — LINUX IS YOUR BODY</h2>
+<h2>📜 DAILY TIME LAW (EVERY DAY)</h2>
 
-<h3>Terminal Commands (DO ALL):</h3>
+<table>
+<tr><th>Time</th><th>Activity</th></tr>
+<tr><td>06:00–06:30</td><td>Wake, open this site</td></tr>
+<tr><td>06:30–09:30</td><td>Concept + mental model reading</td></tr>
+<tr><td>09:30–13:30</td><td>Hands-on practice (terminal)</td></tr>
+<tr><td>13:30–14:00</td><td>Eat (while reading)</td></tr>
+<tr><td>14:00–19:00</td><td>Build, break, fix exercises</td></tr>
+<tr><td>19:00–22:00</td><td>Repeat + checklist completion</td></tr>
+<tr><td>22:00–06:00</td><td>Sleep (non-negotiable)</td></tr>
+</table>
+
+<hr>
+
+<h2>🟥 DAY 1 — LINUX IDENTITY</h2>
+
+<div class="diagram">
+USER → SHELL → KERNEL → HARDWARE
+</div>
+
+<p><strong>Why:</strong> Every cloud system is Linux wearing armor.</p>
+
+<h3>EXECUTION CHECKLIST</h3>
+<ul class="checklist">
+<li>Install Ubuntu VM</li>
+<li>Login via terminal only</li>
+<li>Understand filesystem layout</li>
+</ul>
+
+<h3>MANDATORY COMMANDS</h3>
 <pre>
 whoami
 pwd
 ls -la
 cd /
+cd /etc
 cd /var/log
 tail syslog
 ps aux
@@ -72,79 +114,131 @@ df -h
 free -m
 </pre>
 
-<h3>Create User + Permissions:</h3>
+<h3>EXERCISE</h3>
+<ul>
+<li>Create new user</li>
+<li>Give sudo access</li>
+<li>Switch user</li>
+</ul>
+
 <pre>
 sudo adduser warrior
 sudo usermod -aG sudo warrior
 su - warrior
 </pre>
 
-<div class="verse">
-“He who commands processes  
-shall command systems.”
-</div>
-
 <hr>
 
-<h2>🟥 DAY 2 — NETWORKING & SSH</h2>
+<h2>🟥 DAY 2 — NETWORKING & ACCESS</h2>
 
+<div class="diagram">
+INTERNET → PORT → SERVICE → PROCESS
+</div>
+
+<h3>WHY</h3>
+<p>Security failures are access failures.</p>
+
+<h3>CHECKLIST</h3>
+<ul class="checklist">
+<li>Generate SSH keys</li>
+<li>Disable password login</li>
+<li>Enable firewall</li>
+</ul>
+
+<h3>COMMANDS</h3>
 <pre>
 ip a
 ss -tulnp
-ping google.com
 ssh-keygen
-cat ~/.ssh/id_rsa.pub
-</pre>
-
-<h3>Harden SSH:</h3>
-<pre>
-sudo nano /etc/ssh/sshd_config
-PasswordAuthentication no
-PermitRootLogin no
-sudo systemctl restart ssh
+sudo ufw allow 22
+sudo ufw enable
 </pre>
 
 <hr>
 
-<h2>🟥 DAY 3 — AZURE VM FOUNDATIONS</h2>
+<h2>🟥 DAY 3 — AZURE CORE MENTAL MODEL</h2>
 
-<h3>On VM:</h3>
+<div class="diagram">
+SUBSCRIPTION
+ └─ RESOURCE GROUP
+     └─ RESOURCE (VM, VNet, Disk)
+</div>
+
+<h3>WHY</h3>
+<p>Azure is an inventory system with permissions.</p>
+
+<h3>CHECKLIST</h3>
+<ul class="checklist">
+<li>Create Resource Group</li>
+<li>Deploy Ubuntu VM</li>
+<li>Attach NSG</li>
+<li>SSH access</li>
+</ul>
+
+<h3>ON VM</h3>
 <pre>
 sudo apt update
 sudo apt install nginx -y
 systemctl status nginx
 </pre>
 
-<div class="verse">
-“Cloud is merely Linux wearing armor.”
-</div>
-
 <hr>
 
 <h2>🟥 DAY 4 — AZURE NETWORKING</h2>
 
-<h3>Verify Load:</h3>
+<div class="diagram">
+USER → LOAD BALANCER → VM1 / VM2
+</div>
+
+<h3>WHY</h3>
+<p>Single servers are single points of failure.</p>
+
+<h3>CHECKLIST</h3>
+<ul class="checklist">
+<li>Create VNet</li>
+<li>Create Subnet</li>
+<li>Create Load Balancer</li>
+</ul>
+
+<h3>TEST LOAD</h3>
 <pre>
 curl localhost
-ab -n 1000 -c 50 http://localhost/
+ab -n 500 -c 20 http://localhost/
 </pre>
 
 <hr>
 
-<h2>🟥 DAY 5 — STORAGE & BACKUPS</h2>
+<h2>🟥 DAY 5 — STORAGE & BACKUP DISCIPLINE</h2>
 
-<h3>Backup Script:</h3>
+<div class="diagram">
+DATA → BACKUP → RESTORE
+</div>
+
+<h3>WHY</h3>
+<p>Companies die from data loss, not downtime.</p>
+
+<h3>BACKUP SCRIPT</h3>
 <pre>
 #!/bin/bash
 DATE=$(date +%F)
 tar -czf backup-$DATE.tar.gz /var/www/html
 </pre>
 
+<h3>EXERCISE</h3>
+<ul>
+<li>Delete data</li>
+<li>Restore backup</li>
+</ul>
+
 <hr>
 
-<h2>🟥 DAY 6 — DOCKER</h2>
+<h2>🟥 DAY 6 — DOCKER (CONTROLLED REALITY)</h2>
 
-<h3>Dockerfile:</h3>
+<div class="diagram">
+CODE → IMAGE → CONTAINER
+</div>
+
+<h3>DOCKERFILE</h3>
 <pre>
 FROM python:3.10
 WORKDIR /app
@@ -152,7 +246,7 @@ COPY . .
 CMD ["python","app.py"]
 </pre>
 
-<h3>Commands:</h3>
+<h3>COMMANDS</h3>
 <pre>
 docker build -t warrior-app .
 docker run -p 8080:8080 warrior-app
@@ -162,48 +256,38 @@ docker run -p 8080:8080 warrior-app
 
 <h2>🟥 DAY 7 — PYTHON FOR DEVOPS</h2>
 
-<h3>Health Check Script:</h3>
+<h3>WHY</h3>
+<p>Humans repeat mistakes. Scripts do not.</p>
+
+<h3>SERVICE RESTART SCRIPT</h3>
 <pre>
 import subprocess
-import datetime
-
-result = subprocess.run(["systemctl","is-active","nginx"],capture_output=True,text=True)
-print(datetime.datetime.now(), result.stdout)
+subprocess.run(["systemctl","restart","nginx"])
 </pre>
 
 <hr>
 
-<h2>🟥 DAY 8 — YAML (LAW OF INDENTATION)</h2>
+<h2>🟥 DAY 8 — YAML (LAW OF STRUCTURE)</h2>
 
-<h3>Docker Compose:</h3>
-<pre>
-version: "3"
-services:
-  app:
-    image: warrior-app
-    ports:
-      - "80:8080"
-</pre>
+<div class="diagram">
+STRUCTURE > SYNTAX > BEAUTY
+</div>
 
-<hr>
-
-<h2>🟥 DAY 9 — KUBERNETES CORE</h2>
-
-<h3>Deployment YAML:</h3>
+<h3>DEPLOYMENT YAML</h3>
 <pre>
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: warrior-app
+  name: warrior
 spec:
   replicas: 2
   selector:
     matchLabels:
-      app: warrior
+      app: war
   template:
     metadata:
       labels:
-        app: warrior
+        app: war
     spec:
       containers:
       - name: app
@@ -212,54 +296,79 @@ spec:
         - containerPort: 8080
 </pre>
 
-<h3>Service YAML:</h3>
+<hr>
+
+<h2>🟥 DAY 9 — KUBERNETES SELF-HEALING</h2>
+
+<div class="diagram">
+POD FAILS → CONTROLLER → NEW POD
+</div>
+
+<h3>COMMANDS</h3>
 <pre>
-apiVersion: v1
-kind: Service
-metadata:
-  name: warrior-service
-spec:
-  type: LoadBalancer
-  selector:
-    app: warrior
-  ports:
-  - port: 80
-    targetPort: 8080
+kubectl get pods
+kubectl delete pod --all
+kubectl get pods
 </pre>
 
 <hr>
 
-<h2>🟥 DAY 10 — AKS COMMANDS</h2>
+<h2>🟥 DAY 10 — AZURE AKS DEEP DIVE</h2>
 
+<div class="diagram">
+AKS CONTROL PLANE
+ ├─ API Server
+ ├─ Scheduler
+ └─ Controller Manager
+        ↓
+     NODE POOLS
+</div>
+
+<h3>WHY AKS</h3>
+<ul>
+<li>Managed control plane</li>
+<li>Auto-scaling</li>
+<li>Enterprise standard</li>
+</ul>
+
+<h3>CHECKLIST</h3>
+<ul class="checklist">
+<li>Create AKS</li>
+<li>Connect kubectl</li>
+<li>Deploy workload</li>
+</ul>
+
+<h3>COMMANDS</h3>
 <pre>
 kubectl apply -f deployment.yaml
-kubectl apply -f service.yaml
-kubectl get pods
+kubectl get nodes
 kubectl get svc
 </pre>
 
-<div class="verse">
-“That which heals itself is worthy of production.”
-</div>
-
 <hr>
 
-<h2>🟥 DAY 11 — CI/CD (AZURE DEVOPS YAML)</h2>
+<h2>🟥 DAY 11 — CI/CD (NO EMOTION)</h2>
 
+<div class="diagram">
+PUSH → PIPELINE → DEPLOY
+</div>
+
+<h3>AZURE PIPELINE YAML</h3>
 <pre>
 trigger:
 - main
-
 steps:
 - script: docker build -t warrior-app .
-  displayName: Build
 </pre>
 
 <hr>
 
-<h2>🟥 DAY 12 — MONITORING</h2>
+<h2>🟥 DAY 12 — MONITORING & ALERTS</h2>
 
-<h3>Check Resource Usage:</h3>
+<h3>WHY</h3>
+<p>You cannot fix what you cannot see.</p>
+
+<h3>COMMANDS</h3>
 <pre>
 kubectl top pods
 kubectl top nodes
@@ -267,59 +376,59 @@ kubectl top nodes
 
 <hr>
 
-<h2>🟥 DAY 13 — COST DETECTION SCRIPT</h2>
+<h2>🟥 DAY 13 — COST AWARENESS</h2>
 
-<pre>
-print("Check idle VMs and unused disks manually via Azure Portal")
-print("Destroy what is idle. Waste is sin.")
-</pre>
+<div class="diagram">
+IDLE RESOURCE → MONEY BURN
+</div>
+
+<h3>RULE</h3>
+<p>Unused resources are theft.</p>
 
 <hr>
 
-<h2>🟥 DAY 14 — DISASTER RECOVERY</h2>
+<h2>🟥 DAY 14 — DISASTER DAY</h2>
 
-<h3>Simulate Failure:</h3>
+<h3>EXERCISE</h3>
+<ul>
+<li>Delete pods</li>
+<li>Delete service</li>
+<li>Restore everything</li>
+</ul>
+
 <pre>
 kubectl delete pod --all
-kubectl get pods
+kubectl apply -f deployment.yaml
 </pre>
 
 <hr>
 
-<h2>🟥 DAY 15 — THE OFFER (MONEY PAGE)</h2>
+<h2>🟥 DAY 15 — MONEY & CLOSURE</h2>
 
-<h3>WHAT YOU SELL</h3>
+<h3>YOU SELL</h3>
 <ul>
-<li>Azure AKS setup</li>
-<li>CI/CD pipeline</li>
-<li>Monitoring & alerts</li>
-<li>Backups & recovery</li>
-<li>Cost optimization</li>
+<li>Stability</li>
+<li>Recovery</li>
+<li>Peace</li>
 </ul>
 
 <h3>PRICING</h3>
-<table>
-<tr><th>Service</th><th>Price</th></tr>
-<tr><td>One-time setup</td><td>$1,500 – $3,000</td></tr>
-<tr><td>Monthly retainer</td><td>$500 – $1,000</td></tr>
-</table>
-
-<div class="verse">
-“I protect revenue.  
-I reduce risk.  
-I stay so systems never fall.”
-</div>
+<pre>
+Setup: $1,500–$3,000
+Retainer: $500–$1,000/month
+</pre>
 
 <hr>
 
-<h2>📊 INCOME TRACKING (WRITE DAILY)</h2>
+<h2>📊 FINAL CHECKLIST</h2>
 
-<table>
-<tr><th>Date</th><th>Clients Contacted</th><th>Deals Closed</th><th>Income</th></tr>
-<tr><td>Day 1</td><td></td><td></td><td></td></tr>
-<tr><td>Day 2</td><td></td><td></td><td></td></tr>
-<tr><td>Day 3</td><td></td><td></td><td></td></tr>
-</table>
+<ul class="checklist">
+<li>15 days completed</li>
+<li>All exercises executed</li>
+<li>AKS deployed</li>
+<li>CI/CD working</li>
+<li>Failure tested</li>
+</ul>
 
 <hr>
 
@@ -327,9 +436,9 @@ I stay so systems never fall.”
 
 <div class="verse">
 Krishna said:  
-“Do the work without attachment to fear.  
-Systems will bow  
-to the one who understands them.”
+“There is nothing more to learn now.  
+Only execution remains.  
+Go.”
 </div>
 
 </body>
