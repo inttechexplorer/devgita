@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>DevOps War Gita — Azure Edition</title>
+<style>
+body {
+  background:#0d1117;
+  color:#c9d1d9;
+  font-family: monospace;
+  padding:40px;
+  max-width:1000px;
+  margin:auto;
+  line-height:1.6;
+}
+h1,h2,h3 { color:#58a6ff; }
+pre,code {
+  background:#161b22;
+  color:#f0f6fc;
+  padding:12px;
+  border-radius:6px;
+  overflow-x:auto;
+}
+.verse {
+  border-left:4px solid #58a6ff;
+  padding-left:16px;
+  margin:24px 0;
+  color:#8b949e;
+}
+hr { border:1px solid #30363d; margin:40px 0; }
+table { width:100%; border-collapse:collapse; }
+td,th { border:1px solid #30363d; padding:8px; }
+</style>
+</head>
+<body>
+
+<h1>🕉️ DEVOPS WAR GITA — AZURE EDITION</h1>
+
+<div class="verse">
+Krishna said:  
+“You are not here to learn tools.  
+You are here to prevent collapse.  
+Act, therefore, as an operator.”
+</div>
+
+<hr>
+
+<h2>📜 RULES OF EXISTENCE</h2>
+<ul>
+<li>No YouTube unless blocked</li>
+<li>No certifications</li>
+<li>No skipping days</li>
+<li>No lifestyle upgrades</li>
+<li>Terminal > Browser > Everything</li>
+</ul>
+
+<hr>
+
+<h2>🟥 DAY 1 — LINUX IS YOUR BODY</h2>
+
+<h3>Terminal Commands (DO ALL):</h3>
+<pre>
+whoami
+pwd
+ls -la
+cd /
+cd /var/log
+tail syslog
+ps aux
+top
+df -h
+free -m
+</pre>
+
+<h3>Create User + Permissions:</h3>
+<pre>
+sudo adduser warrior
+sudo usermod -aG sudo warrior
+su - warrior
+</pre>
+
+<div class="verse">
+“He who commands processes  
+shall command systems.”
+</div>
+
+<hr>
+
+<h2>🟥 DAY 2 — NETWORKING & SSH</h2>
+
+<pre>
+ip a
+ss -tulnp
+ping google.com
+ssh-keygen
+cat ~/.ssh/id_rsa.pub
+</pre>
+
+<h3>Harden SSH:</h3>
+<pre>
+sudo nano /etc/ssh/sshd_config
+PasswordAuthentication no
+PermitRootLogin no
+sudo systemctl restart ssh
+</pre>
+
+<hr>
+
+<h2>🟥 DAY 3 — AZURE VM FOUNDATIONS</h2>
+
+<h3>On VM:</h3>
+<pre>
+sudo apt update
+sudo apt install nginx -y
+systemctl status nginx
+</pre>
+
+<div class="verse">
+“Cloud is merely Linux wearing armor.”
+</div>
+
+<hr>
+
+<h2>🟥 DAY 4 — AZURE NETWORKING</h2>
+
+<h3>Verify Load:</h3>
+<pre>
+curl localhost
+ab -n 1000 -c 50 http://localhost/
+</pre>
+
+<hr>
+
+<h2>🟥 DAY 5 — STORAGE & BACKUPS</h2>
+
+<h3>Backup Script:</h3>
+<pre>
+#!/bin/bash
+DATE=$(date +%F)
+tar -czf backup-$DATE.tar.gz /var/www/html
+</pre>
+
+<hr>
+
+<h2>🟥 DAY 6 — DOCKER</h2>
+
+<h3>Dockerfile:</h3>
+<pre>
+FROM python:3.10
+WORKDIR /app
+COPY . .
+CMD ["python","app.py"]
+</pre>
+
+<h3>Commands:</h3>
+<pre>
+docker build -t warrior-app .
+docker run -p 8080:8080 warrior-app
+</pre>
+
+<hr>
+
+<h2>🟥 DAY 7 — PYTHON FOR DEVOPS</h2>
+
+<h3>Health Check Script:</h3>
+<pre>
+import subprocess
+import datetime
+
+result = subprocess.run(["systemctl","is-active","nginx"],capture_output=True,text=True)
+print(datetime.datetime.now(), result.stdout)
+</pre>
+
+<hr>
+
+<h2>🟥 DAY 8 — YAML (LAW OF INDENTATION)</h2>
+
+<h3>Docker Compose:</h3>
+<pre>
+version: "3"
+services:
+  app:
+    image: warrior-app
+    ports:
+      - "80:8080"
+</pre>
+
+<hr>
+
+<h2>🟥 DAY 9 — KUBERNETES CORE</h2>
+
+<h3>Deployment YAML:</h3>
+<pre>
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: warrior-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: warrior
+  template:
+    metadata:
+      labels:
+        app: warrior
+    spec:
+      containers:
+      - name: app
+        image: warrior-app
+        ports:
+        - containerPort: 8080
+</pre>
+
+<h3>Service YAML:</h3>
+<pre>
+apiVersion: v1
+kind: Service
+metadata:
+  name: warrior-service
+spec:
+  type: LoadBalancer
+  selector:
+    app: warrior
+  ports:
+  - port: 80
+    targetPort: 8080
+</pre>
+
+<hr>
+
+<h2>🟥 DAY 10 — AKS COMMANDS</h2>
+
+<pre>
+kubectl apply -f deployment.yaml
+kubectl apply -f service.yaml
+kubectl get pods
+kubectl get svc
+</pre>
+
+<div class="verse">
+“That which heals itself is worthy of production.”
+</div>
+
+<hr>
+
+<h2>🟥 DAY 11 — CI/CD (AZURE DEVOPS YAML)</h2>
+
+<pre>
+trigger:
+- main
+
+steps:
+- script: docker build -t warrior-app .
+  displayName: Build
+</pre>
+
+<hr>
+
+<h2>🟥 DAY 12 — MONITORING</h2>
+
+<h3>Check Resource Usage:</h3>
+<pre>
+kubectl top pods
+kubectl top nodes
+</pre>
+
+<hr>
+
+<h2>🟥 DAY 13 — COST DETECTION SCRIPT</h2>
+
+<pre>
+print("Check idle VMs and unused disks manually via Azure Portal")
+print("Destroy what is idle. Waste is sin.")
+</pre>
+
+<hr>
+
+<h2>🟥 DAY 14 — DISASTER RECOVERY</h2>
+
+<h3>Simulate Failure:</h3>
+<pre>
+kubectl delete pod --all
+kubectl get pods
+</pre>
+
+<hr>
+
+<h2>🟥 DAY 15 — THE OFFER (MONEY PAGE)</h2>
+
+<h3>WHAT YOU SELL</h3>
+<ul>
+<li>Azure AKS setup</li>
+<li>CI/CD pipeline</li>
+<li>Monitoring & alerts</li>
+<li>Backups & recovery</li>
+<li>Cost optimization</li>
+</ul>
+
+<h3>PRICING</h3>
+<table>
+<tr><th>Service</th><th>Price</th></tr>
+<tr><td>One-time setup</td><td>$1,500 – $3,000</td></tr>
+<tr><td>Monthly retainer</td><td>$500 – $1,000</td></tr>
+</table>
+
+<div class="verse">
+“I protect revenue.  
+I reduce risk.  
+I stay so systems never fall.”
+</div>
+
+<hr>
+
+<h2>📊 INCOME TRACKING (WRITE DAILY)</h2>
+
+<table>
+<tr><th>Date</th><th>Clients Contacted</th><th>Deals Closed</th><th>Income</th></tr>
+<tr><td>Day 1</td><td></td><td></td><td></td></tr>
+<tr><td>Day 2</td><td></td><td></td><td></td></tr>
+<tr><td>Day 3</td><td></td><td></td><td></td></tr>
+</table>
+
+<hr>
+
+<h2>🕉️ FINAL VERSE</h2>
+
+<div class="verse">
+Krishna said:  
+“Do the work without attachment to fear.  
+Systems will bow  
+to the one who understands them.”
+</div>
+
+</body>
+</html>
